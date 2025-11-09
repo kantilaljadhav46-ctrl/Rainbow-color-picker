@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 Rainbow Color Picker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: background 0.6s ease;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .color-btn {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            min-width: 150px;
+        }
+
+        .color-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Individual button colors */
+        .btn-red {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ffa500, #ff8c00);
+        }
+
+        .btn-yellow {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #51cf66, #37b24d);
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #339af0, #1c7ed6);
+        }
+
+        .btn-indigo {
+            background: linear-gradient(135deg, #5c7cfa, #4c6ef5);
+        }
+
+        .btn-violet {
+            background: linear-gradient(135deg, #9775fa, #845ef7);
+        }
+
+        footer {
+            color: white;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .color-btn {
+                padding: 15px 30px;
+                font-size: 1rem;
+                min-width: 130px;
+            }
+
+            .button-container {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .color-btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+                min-width: 120px;
+            }
+
+            footer {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌈 Rainbow Color Picker</h1>
+        
+        <div class="button-container">
+            <button class="color-btn btn-red" data-color="linear-gradient(135deg, #ff6b6b, #ee5a6f)">Red</button>
+            <button class="color-btn btn-orange" data-color="linear-gradient(135deg, #ffa500, #ff8c00)">Orange</button>
+            <button class="color-btn btn-yellow" data-color="linear-gradient(135deg, #ffd700, #ffed4e)">Yellow</button>
+            <button class="color-btn btn-green" data-color="linear-gradient(135deg, #51cf66, #37b24d)">Green</button>
+            <button class="color-btn btn-blue" data-color="linear-gradient(135deg, #339af0, #1c7ed6)">Blue</button>
+            <button class="color-btn btn-indigo" data-color="linear-gradient(135deg, #5c7cfa, #4c6ef5)">Indigo</button>
+            <button class="color-btn btn-violet" data-color="linear-gradient(135deg, #9775fa, #845ef7)">Violet</button>
+        </div>
+        
+        <footer>Made by Viraj ✨</footer>
+    </div>
+
+    <script>
+        // Get all color buttons
+        const colorButtons = document.querySelectorAll('.color-btn');
+        const body = document.body;
+
+        // Add click event listener to each button
+        colorButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Get the gradient color from data attribute
+                const color = this.getAttribute('data-color');
+                
+                // Change background with smooth transition
+                body.style.background = color;
+                
+                // Add a subtle animation effect
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 10);
+            });
+        });
+
+        // Optional: Add keyboard support for accessibility
+        document.addEventListener('keydown', function(e) {
+            const buttons = Array.from(colorButtons);
+            const activeElement = document.activeElement;
+            const currentIndex = buttons.indexOf(activeElement);
+
+            if (e.key === 'ArrowRight' && currentIndex < buttons.length - 1) {
+                buttons[currentIndex + 1].focus();
+            } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                buttons[currentIndex - 1].focus();
+            } else if (e.key === 'Enter' && buttons.includes(activeElement)) {
+                activeElement.click();
+            }
+        });
+    </script>
+</body>
+</html>
